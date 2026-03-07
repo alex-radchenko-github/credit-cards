@@ -1,4 +1,4 @@
-enum TypeCreditCard {
+export enum TypeCreditCard {
 	VISA = 'VISA',
 	MASTERCARD = 'MASTERCARD',
 	AMEX = 'AMEX',
