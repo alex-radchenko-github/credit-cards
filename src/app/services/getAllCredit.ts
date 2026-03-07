@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import axios from "axios";
 
 
 // export async function getAllCredit() {
@@ -24,8 +23,6 @@ export async function addCard(cardData: any) {
 	let url = process.env.NEXT_PUBLIC_SUPABASE_URL!
 	let key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 	const supabase = createClient(url, key);
-	console.log(cardData)
-
 	return supabase
 		.from('creditcards')
 		.insert(cardData)

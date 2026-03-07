@@ -98,11 +98,11 @@ const CreditCard: React.FC<CreditCardProps> = (
 				</div>
 				<div className="flex space-x-4">
 					<span>Expires {expiration_date}</span>
-					<span>{isDefault && (
-						<div className="px-20 flex items-center">
+					{isDefault && (
+						<span className="px-20 flex items-center">
 							<span className="font-bold tracking-tighter">Default</span>
-						</div>
-					)}</span>
+						</span>
+					)}
 				</div>
 			</div>
 			
