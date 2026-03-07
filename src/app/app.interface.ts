@@ -10,7 +10,7 @@ export interface ICreditCards {
 	first_name: string
 	last_name: string
 	card_number: string
-	type_credit_card: string
+	type_credit_card: TypeCreditCard
 	created_at: string
 	cvv_number: number
 	default_card: boolean

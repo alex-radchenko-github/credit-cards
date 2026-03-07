@@ -22,13 +22,13 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 			className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50"
 		>
 			<div
-				className="rounded-b-2xl bg-white h-64 w-96"
+				className="rounded-b-2xl bg-white w-96"
 				onClick={e => e.stopPropagation()}
 			>
 				<form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-lg shadow-lg w-96 flex flex-wrap">
 					<div className="w-1/2 pr-2">
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="firstname">First Name</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="first_name">First Name</label>
 							<input
 								{...register("first_name", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
@@ -36,7 +36,7 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 							{errors.first_name && <span>This field is required</span>}
 						</div>
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="lastname">Last name</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="last_name">Last name</label>
 							<input
 								{...register("last_name", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
