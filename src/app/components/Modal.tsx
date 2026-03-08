@@ -16,7 +16,7 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 	
 	const queryClient = useQueryClient()
 	const onSubmit = (data: any) => {
-		addCard({...data, type_credit_card: 'VISA'})
+		addCard({...data})
 		setModalOpen(false)
 		queryClient.invalidateQueries(["getCards"])
 		
@@ -59,7 +59,21 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 							{errors.cardNumber && <span>This field is required</span>}
 						</div>
 					</div>
-					<div className="w-1/2 pl-2">
+					<div className="w-full mb-4">
+						<label className="block text-sm font-semibold mb-2" htmlFor="type_credit_card">Card Type</label>
+						<select
+							{...register("type_credit_card", {required: true})}
+							className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
+							id="type_credit_card"
+						>
+							<option value="">Select card type</option>
+							<option value="VISA">VISA</option>
+							<option value="MasterCard">MasterCard</option>
+							<option value="AmEx">AmEx</option>
+						</select>
+						{errors.type_credit_card && <span>This field is required</span>}
+					</div>
+				<div className="w-1/2 pl-2">
 						<div className="mb-4">
 							<label className="block text-sm font-semibold mb-2" htmlFor="expiration">Expiration</label>
 							<input
