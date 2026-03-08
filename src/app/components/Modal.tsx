@@ -1,29 +1,24 @@
 import {addCard} from "@/app/services/getAllCredit";
+import {TypeCreditCard} from "@/app/app.interface";
 import {useQueryClient} from "@tanstack/react-query";
-import React, {useState} from "react";
+import React from "react";
 import {useForm} from "react-hook-form";
 
 interface ModalProps {
 	onClose: () => void;
-	children: React.ReactNode;
 }
 
-const Modal: React.FC<ModalProps> = ({onClose, children}) => {
-	
+const Modal: React.FC<ModalProps> = ({onClose}) => {
+
 	const {register, handleSubmit, formState: {errors}} = useForm();
-	const [isModalOpen, setModalOpen] = useState(true);
-	
-	
+
 	const queryClient = useQueryClient()
-	const onSubmit = (data: any) => {
-		addCard({...data, type_credit_card: 'VISA'})
-		setModalOpen(false)
+	const onSubmit = async (data: Record<string, string>) => {
+		await addCard({...data, type_credit_card: TypeCreditCard.VISA})
 		queryClient.invalidateQueries(["getCards"])
-		
+		onClose()
 	}
-	
-	
-	if (!isModalOpen) return null
+
 	return (
 		<div
 			className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50"
@@ -35,46 +30,46 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 				<form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-lg shadow-lg w-96 flex flex-wrap">
 					<div className="w-1/2 pr-2">
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="firstname">First Name</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="first_name">First Name</label>
 							<input
 								{...register("first_name", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
 								id="first_name" type="text" placeholder="First Name"/>
-							{errors.firstname && <span>This field is required</span>}
+							{errors.first_name && <span>This field is required</span>}
 						</div>
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="lastname">Last name</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="last_name">Last name</label>
 							<input
 								{...register("last_name", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
 								id="last_name" type="text" placeholder="Last Name"/>
-							{errors.lastname && <span>This field is required</span>}
+							{errors.last_name && <span>This field is required</span>}
 						</div>
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="cardNumber">Card Number</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="card_number">Card Number</label>
 							<input
 								{...register("card_number", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
-								id="cardNumber" type="text" placeholder="1234 5678 9012 3456"/>
-							{errors.cardNumber && <span>This field is required</span>}
+								id="card_number" type="text" placeholder="1234 5678 9012 3456"/>
+							{errors.card_number && <span>This field is required</span>}
 						</div>
 					</div>
 					<div className="w-1/2 pl-2">
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="expiration">Expiration</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="expiration_date">Expiration</label>
 							<input
 								{...register("expiration_date", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
-								id="expiration" type="text" placeholder="MM/YY"/>
-							{errors.expiration && <span>This field is required</span>}
+								id="expiration_date" type="text" placeholder="MM/YY"/>
+							{errors.expiration_date && <span>This field is required</span>}
 						</div>
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="cvv" >CVV</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="cvv_number">CVV</label>
 							<input
 								{...register("cvv_number", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
-								id="cvv" type="password" placeholder="123"/>
-							{errors.cvv && <span>This field is required</span>}
+								id="cvv_number" type="password" placeholder="123"/>
+							{errors.cvv_number && <span>This field is required</span>}
 						</div>
 					</div>
 					<div className="w-full flex justify-between items-center mt-4">
@@ -86,7 +81,6 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 						</button>
 					</div>
 				</form>
-				{children}
 			</div>
 		</div>
 	);

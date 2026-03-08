@@ -84,12 +84,9 @@ const CreditCard: React.FC<CreditCardProps> = (
 				return null;
 		}
 	};
-	// bg-gradient-to-b from-purple-950 via-red-500 to-red-400
 	return (
 		<div
-			className={`rounded-xl h-[119px] flex justify-between px-[30px]  cursor-pointer ${isActive ? 'border-4 border-purple-600' : 'border-gray-custom border-2'}`}
-			onClick={() => {
-				console.log({id})}}
+			className={`rounded-xl h-[119px] flex justify-between px-[30px] cursor-pointer ${isActive ? 'border-4 border-purple-600' : 'border-gray-custom border-2'}`}
 		>
 			<div className="py-5">
 				<div className="flex items-center mb-2">
@@ -98,11 +95,11 @@ const CreditCard: React.FC<CreditCardProps> = (
 				</div>
 				<div className="flex space-x-4">
 					<span>Expires {expiration_date}</span>
-					<span>{isDefault && (
-						<div className="px-20 flex items-center">
+					{isDefault && (
+						<span className="px-20 flex items-center">
 							<span className="font-bold tracking-tighter">Default</span>
-						</div>
-					)}</span>
+						</span>
+					)}
 				</div>
 			</div>
 			

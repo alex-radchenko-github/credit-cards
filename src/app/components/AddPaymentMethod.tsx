@@ -24,10 +24,9 @@ export const AddPaymentMethod = () => {
 				<span className="font-urbanist ml-[31px] text-xl">Add Payment Method</span>
 			</div>
 			{showModal && (
-				<Modal onClose={toggleModal}>
-				</Modal>
+				<Modal onClose={toggleModal}/>
 			)}
 		</>
-	)
-		;
+	);
+
 };

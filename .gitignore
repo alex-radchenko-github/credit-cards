@@ -26,7 +26,11 @@ yarn-error.log*
 
 # local env files
 .env
+.env.*
 .idea
+
+# build artifacts
+*.css.map
 
 # vercel
 .vercel
