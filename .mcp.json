@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "sse",
+      "url": "http://playwright-mcp-test-1-8cd5219c:8931/sse"
+    }
+  }
+}
