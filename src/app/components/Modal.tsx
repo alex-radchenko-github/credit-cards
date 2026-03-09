@@ -16,10 +16,10 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 	
 	const queryClient = useQueryClient()
 	const onSubmit = (data: any) => {
-		addCard({...data, type_credit_card: 'VISA'})
+		addCard({...data})
 		setModalOpen(false)
 		queryClient.invalidateQueries(["getCards"])
-		
+
 	}
 	
 	
@@ -76,6 +76,23 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 								id="cvv" type="password" placeholder="123"/>
 							{errors.cvv && <span>This field is required</span>}
 						</div>
+					</div>
+					<div className="w-full mb-4">
+						<label className="block text-sm font-semibold mb-2">Card Type</label>
+						<div className="flex gap-4">
+							{(['VISA', 'MasterCard', 'AmEx'] as const).map((type) => (
+								<label key={type} className="flex items-center gap-1 cursor-pointer">
+									<input
+										{...register("type_credit_card", {required: true})}
+										type="radio"
+										value={type}
+										className="accent-blue-500"
+									/>
+									<span className="text-sm">{type}</span>
+								</label>
+							))}
+						</div>
+						{errors.type_credit_card && <span className="text-red-500 text-xs">Please select a card type</span>}
 					</div>
 					<div className="w-full flex justify-between items-center mt-4">
 						<button onClick={onClose} className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded"
