@@ -16,10 +16,10 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 	
 	const queryClient = useQueryClient()
 	const onSubmit = (data: any) => {
-		addCard({...data, type_credit_card: 'VISA'})
+		addCard({...data})
 		setModalOpen(false)
 		queryClient.invalidateQueries(["getCards"])
-		
+
 	}
 	
 	
@@ -29,7 +29,7 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 			className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50"
 		>
 			<div
-				className="rounded-b-2xl bg-white h-64 w-96"
+				className="rounded-b-2xl bg-white w-96"
 				onClick={e => e.stopPropagation()}
 			>
 				<form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-lg shadow-lg w-96 flex flex-wrap">
@@ -75,6 +75,19 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
 								id="cvv" type="password" placeholder="123"/>
 							{errors.cvv && <span>This field is required</span>}
+						</div>
+						<div className="mb-4">
+							<label className="block text-sm font-semibold mb-2" htmlFor="type_credit_card">Card Type</label>
+							<select
+								{...register("type_credit_card", {required: true})}
+								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
+								id="type_credit_card">
+								<option value="">Select type</option>
+								<option value="VISA">VISA</option>
+								<option value="MASTERCARD">MasterCard</option>
+								<option value="AMEX">AmEx</option>
+							</select>
+							{errors.type_credit_card && <span>This field is required</span>}
 						</div>
 					</div>
 					<div className="w-full flex justify-between items-center mt-4">
