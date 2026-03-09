@@ -1,0 +1,7 @@
+[   16370ms] [ERROR] Error: supabaseUrl is required.
+    at new SupabaseClient (webpack-internal:///(app-pages-browser)/./node_modules/@supabase/supabase-js/dist/module/SupabaseClient.js:66:19)
+    at createClient (webpack-internal:///(app-pages-browser)/./node_modules/@supabase/supabase-js/dist/module/index.js:48:12)
+    at Object.getAllCredit [as queryFn] (webpack-internal:///(app-pages-browser)/./src/app/services/getAllCredit.ts:23:89)
+    at Object.fetchFn [as fn] (webpack-internal:///(app-pages-browser)/./node_modules/@tanstack/query-core/build/lib/query.mjs:261:27)
+    at run (webpack-internal:///(app-pages-browser)/./node_modules/@tanstack/query-core/build/lib/retryer.mjs:111:31)
+    at eval (webpack-internal:///(app-pages-browser)/./node_modules/@tanstack/query-core/build/lib/retryer.mjs:151:11) @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:31
