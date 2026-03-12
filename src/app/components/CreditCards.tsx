@@ -4,6 +4,7 @@ export enum CardTypes {
 	VISA = 'VISA',
 	MASTERCARD = 'MASTERCARD',
 	PAYPAL = 'PAYPAL',
+	AMEX = 'AMEX',
 }
 
 interface CreditCardProps {
@@ -41,7 +42,14 @@ const PaypalLogo = () => (
 	</svg>
 )
 
-const MastercardLogo = () => (
+export const AmexLogo = () => (
+	<svg width="15%" height="15%" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+		<rect width="24" height="24" rx="4" fill="#2557D6"/>
+		<text x="12" y="16" textAnchor="middle" fill="white" fontSize="7" fontWeight="bold" fontFamily="Arial">AMEX</text>
+	</svg>
+);
+
+export const MastercardLogo = () => (
 	<svg width="17%" height="17%" viewBox="0 0 41 26" version="1.1" xmlns="http://www.w3.org/2000/svg"
 	>
 		<desc>Created with Sketch.</desc>
@@ -80,6 +88,8 @@ const CreditCard: React.FC<CreditCardProps> = (
 				return <MastercardLogo/>;
 			case CardTypes.PAYPAL:
 				return <PaypalLogo/>;
+			case CardTypes.AMEX:
+				return <AmexLogo/>;
 			default:
 				return null;
 		}

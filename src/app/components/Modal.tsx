@@ -2,6 +2,7 @@ import {addCard} from "@/app/services/getAllCredit";
 import {useQueryClient} from "@tanstack/react-query";
 import React, {useState} from "react";
 import {useForm} from "react-hook-form";
+import {AmexLogo, CardTypes, MastercardLogo, VisaLogo} from "@/app/components/CreditCards";
 
 interface ModalProps {
 	onClose: () => void;
@@ -9,27 +10,27 @@ interface ModalProps {
 }
 
 const Modal: React.FC<ModalProps> = ({onClose, children}) => {
-	
+
 	const {register, handleSubmit, formState: {errors}} = useForm();
 	const [isModalOpen, setModalOpen] = useState(true);
-	
-	
+
+
 	const queryClient = useQueryClient()
 	const onSubmit = (data: any) => {
-		addCard({...data, type_credit_card: 'VISA'})
+		addCard({...data})
 		setModalOpen(false)
 		queryClient.invalidateQueries(["getCards"])
-		
+
 	}
-	
-	
+
+
 	if (!isModalOpen) return null
 	return (
 		<div
 			className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50"
 		>
 			<div
-				className="rounded-b-2xl bg-white h-64 w-96"
+				className="rounded-b-2xl bg-white w-96"
 				onClick={e => e.stopPropagation()}
 			>
 				<form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-lg shadow-lg w-96 flex flex-wrap">
@@ -69,12 +70,34 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 							{errors.expiration && <span>This field is required</span>}
 						</div>
 						<div className="mb-4">
-							<label className="block text-sm font-semibold mb-2" htmlFor="cvv" >CVV</label>
+							<label className="block text-sm font-semibold mb-2" htmlFor="cvv">CVV</label>
 							<input
 								{...register("cvv_number", {required: true})}
 								className="w-full px-3 py-2 text-sm leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline"
 								id="cvv" type="password" placeholder="123"/>
 							{errors.cvv && <span>This field is required</span>}
+						</div>
+						<div className="mb-4">
+							<label className="block text-sm font-semibold mb-2">Card Type</label>
+							<div className="flex flex-col gap-2">
+								{[
+									{value: CardTypes.VISA, label: 'Visa', Logo: VisaLogo},
+									{value: CardTypes.MASTERCARD, label: 'Mastercard', Logo: MastercardLogo},
+									{value: CardTypes.AMEX, label: 'AmEx', Logo: AmexLogo},
+								].map(({value, label, Logo}) => (
+									<label key={value} className="flex items-center gap-2 cursor-pointer">
+										<input
+											{...register("type_credit_card", {required: true})}
+											type="radio"
+											value={value}
+											className="accent-purple-600"
+										/>
+										<Logo/>
+										<span className="text-sm">{label}</span>
+									</label>
+								))}
+							</div>
+							{errors.type_credit_card && <span className="text-red-500 text-xs">Please select a card type</span>}
 						</div>
 					</div>
 					<div className="w-full flex justify-between items-center mt-4">
