@@ -2,6 +2,7 @@ import {addCard} from "@/app/services/getAllCredit";
 import {useQueryClient} from "@tanstack/react-query";
 import React, {useState} from "react";
 import {useForm} from "react-hook-form";
+import {VisaLogo, MastercardLogo, PaypalLogo, CardTypes} from "@/app/components/CreditCards";
 
 interface ModalProps {
 	onClose: () => void;
@@ -10,13 +11,14 @@ interface ModalProps {
 
 const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 	
-	const {register, handleSubmit, formState: {errors}} = useForm();
+	const {register, handleSubmit, watch, setValue, formState: {errors}} = useForm({defaultValues: {type_credit_card: CardTypes.VISA}});
+	const selectedType = watch('type_credit_card');
 	const [isModalOpen, setModalOpen] = useState(true);
 	
 	
 	const queryClient = useQueryClient()
 	const onSubmit = (data: any) => {
-		addCard({...data, type_credit_card: 'VISA'})
+		addCard(data)
 		setModalOpen(false)
 		queryClient.invalidateQueries(["getCards"])
 		
@@ -29,7 +31,7 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 			className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50"
 		>
 			<div
-				className="rounded-b-2xl bg-white h-64 w-96"
+				className="rounded-b-2xl bg-white w-96"
 				onClick={e => e.stopPropagation()}
 			>
 				<form onSubmit={handleSubmit(onSubmit)} className="bg-white p-6 rounded-lg shadow-lg w-96 flex flex-wrap">
@@ -77,7 +79,29 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 							{errors.cvv && <span>This field is required</span>}
 						</div>
 					</div>
-					<div className="w-full flex justify-between items-center mt-4">
+					<div className="w-full mb-4">
+						<label className="block text-sm font-semibold mb-2">Card Type</label>
+						<input type="hidden" {...register('type_credit_card', {required: true})}/>
+						<div className="flex gap-2">
+							{[
+								{type: CardTypes.VISA, Logo: VisaLogo, label: 'Visa'},
+								{type: CardTypes.MASTERCARD, Logo: MastercardLogo, label: 'Mastercard'},
+								{type: CardTypes.PAYPAL, Logo: PaypalLogo, label: 'PayPal'},
+							].map(({type, Logo, label}) => (
+								<button
+									key={type}
+									type="button"
+									onClick={() => setValue('type_credit_card', type)}
+									className={`flex flex-col items-center justify-center border-2 rounded-lg p-2 w-24 h-14 cursor-pointer transition-colors ${selectedType === type ? 'border-purple-600 bg-purple-50' : 'border-gray-300 hover:border-gray-400'}`}
+								>
+									<Logo/>
+									<span className="text-xs mt-1 font-medium text-gray-600">{label}</span>
+								</button>
+							))}
+						</div>
+						{errors.type_credit_card && <span className="text-red-500 text-xs">Please select a card type</span>}
+					</div>
+				<div className="w-full flex justify-between items-center mt-4">
 						<button onClick={onClose} className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded"
 						        type="button">Cancel
 						</button>
