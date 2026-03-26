@@ -37,3 +37,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 
 https://cdn.dribbble.com/userupload/10349761/file/original-864405c8a826a7b37b3db171e1ada73d.png?resize=1440x1024
+// card type selection added
