@@ -27,7 +27,7 @@ export const VisaLogo = () => (
 	</svg>
 );
 
-const PaypalLogo = () => (
+export const PaypalLogo = () => (
 	<svg xmlns="http://www.w3.org/2000/svg" width="10%" height="10%" preserveAspectRatio="xMidYMid"
 	     viewBox="0 0 256 302" id="paypal">
 		<path fill="#27346A"
@@ -41,7 +41,7 @@ const PaypalLogo = () => (
 	</svg>
 )
 
-const MastercardLogo = () => (
+export const MastercardLogo = () => (
 	<svg width="17%" height="17%" viewBox="0 0 41 26" version="1.1" xmlns="http://www.w3.org/2000/svg"
 	>
 		<desc>Created with Sketch.</desc>
