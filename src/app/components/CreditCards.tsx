@@ -13,7 +13,7 @@ interface CreditCardProps {
 	isActive?: boolean;
 	card_number?: string;
 	expiration_date?: string;
-	
+	onSelect?: () => void;
 }
 
 export const VisaLogo = () => (
@@ -27,7 +27,7 @@ export const VisaLogo = () => (
 	</svg>
 );
 
-const PaypalLogo = () => (
+export const PaypalLogo = () => (
 	<svg xmlns="http://www.w3.org/2000/svg" width="10%" height="10%" preserveAspectRatio="xMidYMid"
 	     viewBox="0 0 256 302" id="paypal">
 		<path fill="#27346A"
@@ -41,7 +41,7 @@ const PaypalLogo = () => (
 	</svg>
 )
 
-const MastercardLogo = () => (
+export const MastercardLogo = () => (
 	<svg width="17%" height="17%" viewBox="0 0 41 26" version="1.1" xmlns="http://www.w3.org/2000/svg"
 	>
 		<desc>Created with Sketch.</desc>
@@ -69,7 +69,8 @@ const CreditCard: React.FC<CreditCardProps> = (
 		isDefault,
 		isActive,
 		card_number,
-		expiration_date
+		expiration_date,
+		onSelect,
 	}) => {
 	
 	const renderLogo = () => {
@@ -84,12 +85,10 @@ const CreditCard: React.FC<CreditCardProps> = (
 				return null;
 		}
 	};
-	// bg-gradient-to-b from-purple-950 via-red-500 to-red-400
 	return (
 		<div
 			className={`rounded-xl h-[119px] flex justify-between px-[30px]  cursor-pointer ${isActive ? 'border-4 border-purple-600' : 'border-gray-custom border-2'}`}
-			onClick={() => {
-				console.log({id})}}
+			onClick={() => onSelect?.()}
 		>
 			<div className="py-5">
 				<div className="flex items-center mb-2">

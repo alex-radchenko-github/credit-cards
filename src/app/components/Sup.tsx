@@ -2,7 +2,7 @@
 import CreditCard from "@/app/components/CreditCards";
 import {getAllCredit} from "@/app/services/getAllCredit";
 import {useQuery} from "@tanstack/react-query";
-import React from 'react';
+import React, {useState} from 'react';
 
 
 export function Sup() {
@@ -10,11 +10,12 @@ export function Sup() {
 		queryKey: ["getCards"],
 		queryFn: getAllCredit
 	});
-	
+	const [activeCardId, setActiveCardId] = useState<string | null>(null);
+
 	return (
-		
+
 		<div className="space-y-6">
-			
+
 			{
 				data?.map((card: any) => (
 					<div key={card.id}>
@@ -24,6 +25,8 @@ export function Sup() {
 							isDefault={card.default_card}
 							card_number={card.card_number}
 							expiration_date={card.expiration_date}
+							isActive={card.id === activeCardId}
+							onSelect={() => setActiveCardId(card.id)}
 						/>
 					</div>
 				))}
